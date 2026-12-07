@@ -118,7 +118,29 @@ window.PORTFOLIO = {
      Example:
      { name: "Project", desc: "One line.", tags: ["React"], live: "https://…", code: "https://github.com/…", color: "#ffc53d" },
   */
-  personal: [],
+  personal: [
+    {
+      name: "Hallway Tour Portfolio",
+      desc: "This very site. A hand-built SVG guide walks a parallax hallway and opens doors to each chapter, with zero animation libraries.",
+      tags: ["SVG", "Vanilla JS", "CSS animation"],
+      code: "https://github.com/SwayamShah97/Portfolio_animated",
+      color: "#ff5b37",
+    },
+    {
+      name: "Crypto Stats",
+      desc: "Stats for the top 100 cryptocurrencies, with a 24-hour price chart for every coin.",
+      tags: ["JavaScript", "Chart.js", "REST APIs"],
+      live: "https://laughing-curran-65bc06.netlify.app/",
+      color: "#ffc53d",
+    },
+    {
+      name: "Asian Market",
+      desc: "Full-stack e-commerce store for Asian groceries, built as a team: Apollo GraphQL over MongoDB, a separate Express server for Stripe payments, Firebase auth and a Redux cart.",
+      tags: ["GraphQL", "Apollo", "MongoDB", "Stripe", "Firebase", "Redux"],
+      code: "https://github.com/SwayamShah97/Asian_Market",
+      color: "#2fcf8f",
+    },
+  ],
 
   /* ---------- What the guide says at each stop ---------- */
   tour: {
