@@ -11,7 +11,7 @@ window.PORTFOLIO = {
   email: "swayamshah97@gmail.com",
   socials: [
     { label: "GitHub", url: "https://github.com/SwayamShah97" },
-    // { label: "LinkedIn", url: "https://www.linkedin.com/in/your-handle/" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/swayam-sshah/" },
   ],
   skills: [
     "React", "TypeScript", "GraphQL", "Node.js", "Python", "LLMs & RAG",
