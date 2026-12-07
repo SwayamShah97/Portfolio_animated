@@ -6,127 +6,137 @@
 window.PORTFOLIO = {
   name: "Swayam Shah",
   firstName: "Swayam",
-  role: "Frontend Developer",
-  location: "Remote · Worldwide",
-  email: "hello@yourdomain.com",
+  role: "Software Engineer · Frontend & AI",
+  location: "Sunnyvale, California",
+  email: "swayamshah97@gmail.com",
   socials: [
-    { label: "GitHub", url: "https://github.com/" },
-    { label: "LinkedIn", url: "https://linkedin.com/" },
-    { label: "X / Twitter", url: "https://x.com/" },
-    { label: "Read.cv", url: "https://read.cv/" },
+    { label: "GitHub", url: "https://github.com/SwayamShah97" },
+    // { label: "LinkedIn", url: "https://www.linkedin.com/in/your-handle/" },
   ],
   skills: [
-    "React", "TypeScript", "Next.js", "Motion design", "GSAP", "Three.js",
-    "Design systems", "Accessibility", "CSS wizardry", "Performance", "Node",
+    "React", "TypeScript", "GraphQL", "Node.js", "Python", "LLMs & RAG",
+    "LangChain", "Prompt engineering", "Tailwind CSS", "Accessibility", "Server-Sent Events", "Swift",
   ],
   stats: [
-    { value: 5, suffix: "+", label: "Years shipping UI" },
-    { value: 30, suffix: "+", label: "Products launched" },
-    { value: 99, suffix: "", label: "Lighthouse, on a good day" },
+    { value: 3, suffix: "+", label: "Years building at Walmart" },
+    { value: 20, suffix: "K+", label: "Sellers reached by my AI tooling" },
+    { value: 7, suffix: "", label: "Products shipped, from chatbots to AI pipelines" },
   ],
   about:
-    "I'm a frontend developer who sweats the details nobody asked about — the easing curve on a modal, the 4px that makes a layout breathe, the loading state that makes waiting feel like a feature. I turn designs into fast, accessible, slightly-too-delightful interfaces.",
+    "I'm a software engineer at Walmart building scalable React applications for Seller Center and its chatbot platforms. I care about accessibility, analytics and AI-powered support flows — and about the performance, reusability and small details that make an interface feel effortless.",
 
-  /* ---------- Door 01 — College ---------- */
-  college: {
-    name: "Your University",
-    degree: "B.Tech in Computer Engineering",
-    years: "2015 — 2019",
-    blurb:
-      "Where I found out that making things look good on a screen is a real job. Spent more time in the design club than the library.",
-    highlights: [
-      "Built the college fest website (40k visits)",
-      "Lead, Web Dev Club",
-      "Hackathon winner × 3",
-      "Final project: real-time collaborative whiteboard",
-    ],
-    courses: ["Data Structures", "HCI", "Computer Graphics", "Web Engineering"],
-  },
+  /* ---------- Door 01 — Education ---------- */
+  education: [
+    {
+      name: "Stevens Institute of Technology",
+      degree: "Master of Science, Computer Science",
+      years: "Jan 2021 — May 2022",
+    },
+    {
+      name: "Visvesvaraya Technological University",
+      degree: "Bachelor of Engineering, Information Science",
+      years: "Aug 2015 — Jun 2019",
+    },
+  ],
+  educationBlurb: "Two degrees, two continents — and the point where building for the web went from hobby to career.",
 
-  /* ---------- Door 02 — Work ---------- */
+  /* ---------- Door 02 — Work (all at Walmart) ---------- */
+  company: "Walmart Inc.",
+  roles: [
+    { title: "Software Engineer 3", period: "Mar 2025 — Present" },
+    { title: "Software Engineer 2", period: "Aug 2022 — Mar 2025" },
+  ],
   work: [
     {
-      company: "Acme Studio",
-      role: "Senior Frontend Engineer",
-      period: "2022 — Now",
-      desc: "Leading the design system and motion language across 4 product teams. Cut bundle size by 38% and shipped a component library used by 60+ engineers.",
-      tags: ["React", "TypeScript", "Design System"],
-      url: "#",
+      company: "AI Meta Title & Description Tags",
+      role: "Software Engineer 3",
+      period: "2025 — Now",
+      desc: "An automated pipeline that generates SEO-compliant meta titles and descriptions for 20K+ sellers, using Walmart's LLM Gateway with LangChain for prompt orchestration, parallel processing and quota management.",
+      impact: ["−85% manual tagging time", "+14% click-through rate"],
+      tags: ["Node.js", "Python", "LangChain", "LLM Gateway"],
       color: "#2f4bff",
     },
     {
-      company: "Pixel & Co.",
-      role: "Frontend Developer",
-      period: "2020 — 2022",
-      desc: "Built award-shortlisted marketing sites and interactive campaigns for global brands with WebGL, GSAP and a lot of coffee.",
-      tags: ["Next.js", "GSAP", "WebGL"],
-      url: "#",
+      company: "Prompt Tester",
+      role: "Software Engineer 3",
+      period: "2025 — Now",
+      desc: "A prompt-testing platform where product teams experiment with AI responses using live MCP server data (SEM, SEO, search analytics) as context, with SSE-streamed progress and secure dynamic rendering of results.",
+      impact: ["−60% prompt testing time", "3.2× internal usage in a quarter"],
+      tags: ["React", "Node.js", "SSE", "MCP"],
       color: "#ff5b37",
     },
     {
-      company: "Startup Inc.",
-      role: "Junior Developer",
-      period: "2019 — 2020",
-      desc: "First engineer on the web dashboard. Went from Figma file to 10k daily users in nine months.",
-      tags: ["Vue", "Charts", "Dashboards"],
-      url: "#",
+      company: "Walmart Creator",
+      role: "Software Engineer 3",
+      period: "2025 — Now",
+      desc: "Led an AI-powered message generator that writes personalized partnership pitches for marketplace sellers, pulling in seasonal context, product details and brand story.",
+      impact: ["+22% seller response rate", "+18% partnership conversions"],
+      tags: ["React", "Node.js", "LLM Gateway"],
       color: "#2fcf8f",
     },
-  ],
-
-  /* ---------- Door 03 — Personal projects ---------- */
-  personal: [
     {
-      name: "Wobble UI",
-      desc: "A tiny spring-physics animation library for buttery micro-interactions.",
-      tags: ["TypeScript", "Open source"],
-      live: "#",
-      code: "#",
-      color: "#ffc53d",
-    },
-    {
-      name: "Lofi Desk",
-      desc: "A cozy pomodoro timer with generative ambient music and pixel-art weather.",
-      tags: ["Web Audio", "Canvas"],
-      live: "#",
-      code: "#",
+      company: "Confluence QA Bot",
+      role: "Software Engineer 3",
+      period: "2025 — Now",
+      desc: "A RAG-based bot that summarizes Confluence docs and answers onboarding questions.",
+      impact: ["−47% onboarding tickets", "2× self-service efficiency"],
+      tags: ["React", "Python", "LangChain", "RAG"],
       color: "#b9a7ff",
     },
     {
-      name: "Type Playground",
-      desc: "Variable-font tester that lets you animate every axis and export CSS.",
-      tags: ["Fonts", "CSS"],
-      live: "#",
-      code: "#",
-      color: "#2fcf8f",
+      company: "SupportHub Chatbot",
+      role: "Software Engineer 2",
+      period: "2022 — 2025",
+      desc: "Built the SupportHub chatbot from the ground up with a cross-functional team, covering authenticated and unauthenticated flows.",
+      impact: ["−75% clicks to create a case", "89% model accuracy (from 85%)", "Seller NPS 3.0 → 3.75", "Part of 32% sales growth, Q2 2024"],
+      tags: ["React", "GraphQL", "Mixpanel", "Tailwind"],
+      color: "#ffc53d",
     },
     {
-      name: "Hallway Tour",
-      desc: "Yes — this very guide. Hand-built SVG character, zero animation libraries.",
-      tags: ["SVG", "Vanilla JS"],
-      live: "#",
-      code: "#",
+      company: "Ask Our Assistant",
+      role: "Software Engineer 2",
+      period: "2022 — 2025",
+      desc: "Revamped the chatbot UI in 15 days, adding real-time GenAI streaming and personalized seller insights.",
+      impact: ["30% adoption (vs 15% target)", "66% repeat usage", "+34% monthly active users"],
+      tags: ["React", "Redux", "GraphQL", "Mixpanel"],
       color: "#ff5b37",
     },
+    {
+      company: "Walmart.com iOS",
+      role: "Software Engineer 2",
+      period: "2022 — 2025",
+      desc: "Middleware to pass location to upstream APIs in the Marketplace Pickup flow, UI fixes for seller badges and layouts, and a Coordinator Pattern proof of concept later adopted as the Seller Center mobile app's core navigation.",
+      impact: ["Coordinator Pattern adopted app-wide"],
+      tags: ["Swift", "UIKit"],
+      color: "#2f4bff",
+    },
   ],
+
+  /* ---------- Door 03 — Personal projects ----------
+     Add your side projects here. While this list is empty, door 03
+     shows a friendly "check my GitHub" panel instead.
+     Example:
+     { name: "Project", desc: "One line.", tags: ["React"], live: "https://…", code: "https://github.com/…", color: "#ffc53d" },
+  */
+  personal: [],
 
   /* ---------- What the guide says at each stop ---------- */
   tour: {
     intro: [
       "Oh hey, you found the tour! 👋",
-      "I'm the guide. Let me walk you through the story — three doors, three chapters.",
+      "I'm Swayam's guide. Three doors, three chapters — let's walk.",
     ],
     college: [
       "Door number one. This is where it all started.",
-      "College — where I learned the theory, then skipped class to build websites anyway.",
+      "A Bachelor's in Information Science, then a Master's in CS at Stevens.",
     ],
     work: [
       "Door two — the serious business.",
-      "Here's where I've been shipping real products for real people. Take a peek!",
+      "Three-plus years at Walmart: chatbots, Seller Center, and a lot of AI. Have a look!",
     ],
     personal: [
-      "And door three… my favourite.",
-      "Side projects! Built at 2am, purely for the joy of it.",
+      "And door three… the after-hours lab.",
+      "This is where the side projects live. Built purely for the joy of it.",
     ],
     outro: [
       "That's the whole hallway!",

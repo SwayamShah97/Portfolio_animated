@@ -29,7 +29,7 @@
   /* ---------- the stops along the hallway ---------- */
   const STOPS = [
     { id: "intro", label: "Hello", lines: D.tour.intro },
-    { id: "college", label: "College", door: 0, num: "01", color: "#2f4bff", icon: "cap", lines: D.tour.college },
+    { id: "college", label: "Education", door: 0, num: "01", color: "#2f4bff", icon: "cap", lines: D.tour.college },
     { id: "work", label: "Work", door: 1, num: "02", color: "#ff5b37", icon: "bag", lines: D.tour.work },
     { id: "personal", label: "Side projects", door: 2, num: "03", color: "#2fcf8f", icon: "rocket", lines: D.tour.personal },
     { id: "outro", label: "Say hi", door: 3, num: "✦", color: "#ffc53d", icon: "mail", lines: D.tour.outro, exit: true },
@@ -450,28 +450,48 @@
     const item = (html) => `<div class="t-item" style="--i:${i++}">${html}</div>`;
 
     if (stop.id === "college") {
-      const c = D.college;
-      return head("College <em>days</em>", "Where the curiosity turned into a craft.") +
+      return head("Education", "Where the curiosity turned into a craft.") +
         `<div class="t-panel-body">
-          ${item(`<div class="t-edu-name">${esc(c.name)}</div><div class="t-edu-meta"><span>${esc(c.degree)}</span><span>${esc(c.years)}</span></div>`)}
-          ${item(`<p class="t-edu-blurb">${esc(c.blurb)}</p>`)}
-          ${item(`<div class="t-label">Highlights</div><ul class="t-list">${c.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>`)}
-          ${item(`<div class="t-label">Favourite courses</div><div class="t-chips">${c.courses.map((h) => `<span class="t-chip">${esc(h)}</span>`).join("")}</div>`)}
+          ${item(`<p class="t-edu-blurb">${esc(D.educationBlurb || "")}</p>`)}
+          ${D.education
+            .map((e) => item(`
+              <div class="t-school">
+                <div class="t-edu-name">${esc(e.name)}</div>
+                <div class="t-edu-meta"><span>${esc(e.degree)}</span><span>${esc(e.years)}</span></div>
+                ${e.highlights && e.highlights.length ? `<ul class="t-list">${e.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
+              </div>`))
+            .join("")}
         </div>`;
     }
     if (stop.id === "work") {
-      return head("Work <em>experience</em>", "Teams I've built with, and things we shipped.") +
-        `<div class="t-panel-body">${D.work
-          .map((w) => item(`
-            <a class="t-job" href="${esc(w.url)}" target="_blank" rel="noopener" style="--jc:${esc(w.color)}">
+      const roles = (D.roles || []).map((r) => `<span class="t-chip">${esc(r.title)} · ${esc(r.period)}</span>`).join("");
+      return head(`Work at <em>${esc(D.company || "")}</em>`, "Products I've built and what they changed.") +
+        `<div class="t-panel-body">
+          ${roles ? item(`<div class="t-chips t-roles">${roles}</div>`) : ""}
+          ${D.work
+          .map((w) => {
+            const tag = w.url ? "a" : "div";
+            const attrs = w.url ? ` href="${esc(w.url)}" target="_blank" rel="noopener"` : "";
+            return item(`
+            <${tag} class="t-job"${attrs} style="--jc:${esc(w.color)}">
               <div class="t-job-top"><span class="t-job-co">${esc(w.company)}</span><span class="t-job-period">${esc(w.period)}</span></div>
               <div class="t-job-role">${esc(w.role)}</div>
               <p class="t-job-desc">${esc(w.desc)}</p>
+              ${w.impact && w.impact.length ? `<ul class="t-impact">${w.impact.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
               <div class="t-chips">${w.tags.map((t) => `<span class="t-chip">${esc(t)}</span>`).join("")}</div>
-            </a>`))
+            </${tag}>`);
+          })
           .join("")}</div>`;
     }
     if (stop.id === "personal") {
+      const gh = D.socials.find((x) => /github/i.test(x.label));
+      if (!D.personal.length) {
+        return head("Side <em>projects</em>", "Built for fun, curiosity and the occasional 2am idea.") +
+          `<div class="t-panel-body">
+            ${item(`<p class="t-edu-blurb">New experiments are brewing in the lab. In the meantime, everything I tinker with lives on GitHub.</p>`)}
+            ${gh ? item(`<a class="t-btn primary" href="${esc(gh.url)}" target="_blank" rel="noopener"><span>Browse my GitHub</span>${SVG.next}</a>`) : ""}
+          </div>`;
+      }
       return head("Side <em>projects</em>", "Built for fun, curiosity and the occasional 2am idea.") +
         `<div class="t-panel-body"><div class="t-grid">${D.personal
           .map((p) => item(`

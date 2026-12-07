@@ -20,19 +20,19 @@
 
   // work list: jobs + side projects
   const rows = [
-    ...D.work.map((w) => ({ title: w.company, meta: w.role, year: w.period, kind: "Work", color: w.color, tags: w.tags, url: w.url })),
+    ...D.work.map((w) => ({ title: w.company, meta: w.impact && w.impact[0] ? w.impact[0] : w.role, year: w.period, kind: D.company ? D.company.replace(/ Inc\.?$/, "") : "Work", color: w.color, tags: w.tags, url: w.url })),
     ...D.personal.map((p) => ({ title: p.name, meta: p.desc, year: "", kind: "Side project", color: p.color, tags: p.tags, url: p.live || p.code })),
   ];
   $("#workList").innerHTML = rows
     .map(
       (r, i) => `
     <li class="work-row reveal" data-i="${i}">
-      <a class="work-link" href="${esc(r.url || "#")}" target="_blank" rel="noopener" data-cursor="View">
+      <${r.url ? "a" : "div"} class="work-link"${r.url ? ` href="${esc(r.url)}" target="_blank" rel="noopener" data-cursor="View"` : ""}>
         <span class="work-idx">${String(i + 1).padStart(2, "0")}</span>
         <span class="work-title">${esc(r.title)}</span>
-        <span class="work-meta">${esc(r.kind === "Work" ? `${r.meta} · ${r.year}` : r.tags.join(" · "))}</span>
+        <span class="work-meta">${esc(r.kind === "Side project" ? r.tags.join(" · ") : r.meta)}</span>
         <span class="work-kind">${esc(r.kind)}</span>
-      </a>
+      </${r.url ? "a" : "div"}>
     </li>`
     )
     .join("");
