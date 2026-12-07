@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Swayam Shah — Frontend Developer</title>
+  <meta name="claude:search" content="A playful frontend developer portfolio with bold type, a cream and tomato palette, a skills marquee, a hover-preview work list and a contact footer. A Take the tour button opens an animated hallway where an illustrated guide walks along, talks in speech bubbles and opens doors revealing college, work experience and side projects. Personal site, interactive resume, animated portfolio." />
+  <meta name="description" content="Frontend developer crafting playful, pixel-perfect interfaces." />
+  <meta name="theme-color" content="#f3ede2" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23ff5b37'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/tour.css" />
+</head>
+<body class="is-loading">
+  <!-- Loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-num"><span id="loaderNum">0</span></div>
+      <div class="loader-word">warming up the pixels</div>
+    </div>
+  </div>
+
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-label" id="cursorLabel"></span></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="logo" href="#top" data-magnetic>
+      <span class="logo-mark"></span>
+      <span class="logo-text" data-bind="name"></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#work" class="roll"><span data-text="Work">Work</span></a>
+      <a href="#about" class="roll"><span data-text="About">About</span></a>
+      <a href="#contact" class="roll"><span data-text="Contact">Contact</span></a>
+    </nav>
+    <div class="nav-status"><span class="pulse"></span>Available for work</div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <p class="hero-kicker"><span class="kick">( <span data-bind="role"></span> )</span><span class="kick" data-bind="location"></span></p>
+      <h1 class="hero-title" aria-label="Interfaces people actually remember.">
+        <span class="line"><span class="line-in">Interfaces</span></span>
+        <span class="line"><span class="line-in">people <em>actually</em></span></span>
+        <span class="line"><span class="line-in">remember<span class="dot">.</span><span class="sticker" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="circ" d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1-72 0"/></defs><text textLength="222" lengthAdjust="spacingAndGlyphs"><textPath href="#circ" textLength="222" lengthAdjust="spacingAndGlyphs">CRAFTED WITH CARE ✦ CRAFTED WITH CARE ✦</textPath></text></svg><i>✦</i></span></span></span>
+      </h1>
+
+      <div class="hero-bottom">
+        <div class="hero-intro">
+          <p>Hi, I'm <strong data-bind="firstName"></strong> — a frontend developer turning ideas into fast, accessible and slightly-too-delightful web experiences.</p>
+          <button class="btn-tour" id="openTour" data-magnetic data-cursor="Let's go">
+            <span class="btn-tour-fill"></span>
+            <span class="btn-tour-text">Take the hallway tour</span>
+            <span class="btn-tour-icon">
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="hero-guide" id="heroGuide" data-cursor="Hi!">
+          <div class="hero-blob"></div>
+          <div class="hero-guy" id="heroGuy"></div>
+          <div class="hero-bubble">psst… want the tour?</div>
+        </div>
+      </div>
+
+      <div class="hero-scroll"><span>Scroll</span><i></i></div>
+    </section>
+
+    <!-- MARQUEE -->
+    <section class="marquee" aria-label="Skills">
+      <div class="marquee-track" id="marquee"></div>
+    </section>
+
+    <!-- WORK -->
+    <section class="work" id="work">
+      <div class="section-head">
+        <span class="section-num">(01)</span>
+        <h2 class="section-title reveal">Selected <em>work</em></h2>
+        <p class="section-note reveal">Hover a row. Or take the tour for the full story.</p>
+      </div>
+      <ul class="work-list" id="workList"></ul>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="section-head">
+        <span class="section-num">(02)</span>
+        <h2 class="section-title reveal">About <em>me</em></h2>
+      </div>
+      <p class="about-text" id="aboutText"></p>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <p class="contact-kicker reveal">Got a project, a role, or a wild idea?</p>
+      <a class="contact-big" id="contactBig" href="#" data-cursor="Say hi">
+        <span class="contact-row">Let's make</span>
+        <span class="contact-row">something <em>great</em></span>
+      </a>
+      <div class="contact-foot">
+        <a class="contact-email" id="contactEmail" href="#" data-magnetic></a>
+        <ul class="socials" id="socials"></ul>
+      </div>
+      <footer class="footer">
+        <span>© <span id="year"></span> <span data-bind="name"></span></span>
+        <span>Local time <span id="clock"></span></span>
+        <a href="#top" class="roll"><span data-text="Back to top ↑">Back to top ↑</span></a>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Floating preview card for the work list -->
+  <div class="preview" id="preview" aria-hidden="true"><div class="preview-inner" id="previewInner"></div></div>
+
+  <!-- THE HALLWAY TOUR (built by tour.js) -->
+  <div class="tour" id="tour" role="dialog" aria-modal="true" aria-label="Hallway tour of my work" aria-hidden="true"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/character.js"></script>
+  <script src="js/tour.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
