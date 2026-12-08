@@ -53,6 +53,24 @@
 @keyframes g-bob { 0%, 50%, 100% { transform: translateY(2px); } 25%, 75% { transform: translateY(-5px); } }
 @keyframes g-shadow { from { transform: scale(1); } to { transform: scale(0.86); } }
 
+/* running: faster cycle, bigger strides, bent arms, forward lean */
+.is-running { --cycle: 0.38s; }
+.is-running .g-bob { animation: g-run-bob var(--cycle) linear infinite; }
+.is-running .g-leg-front, .is-running .g-leg-back { animation-name: g-run-thigh; }
+.is-running .g-leg-front .g-shin, .is-running .g-leg-back .g-shin { animation-name: g-run-shin; }
+.is-running .g-arm-front, .is-running .g-arm-back { animation-name: g-run-arm; }
+.is-running .g-fore { transform: rotate(-95deg); }
+.is-running .g-head { transform: rotate(6deg) translateX(2px); }
+.t-guy-flip .is-running { transform: rotate(9deg); transform-origin: 50% 92%; transition: transform 0.3s; }
+.t-guy-flip .guy { transition: transform 0.35s; }
+@keyframes g-run-thigh { 0%, 100% { transform: rotate(-48deg); } 50% { transform: rotate(38deg); } }
+@keyframes g-run-shin {
+  0% { transform: rotate(8deg); } 40% { transform: rotate(20deg); } 60% { transform: rotate(105deg); }
+  85% { transform: rotate(40deg); } 100% { transform: rotate(8deg); }
+}
+@keyframes g-run-arm { 0%, 100% { transform: rotate(50deg); } 50% { transform: rotate(-55deg); } }
+@keyframes g-run-bob { 0%, 50%, 100% { transform: translateY(4px); } 25%, 75% { transform: translateY(-11px); } }
+
 /* gestures */
 .is-pointing .g-arm-front { transform: rotate(-108deg); }
 .is-pointing .g-arm-front .g-fore { transform: rotate(-18deg); }

@@ -255,15 +255,18 @@
   /* =======================================================================
      Motion state + main loop
      ======================================================================= */
-  const S = { x: 0, v: 0, target: 0, walking: false, cam: 0, dir: 1, stepT: 0 };
+  const S = { x: 0, v: 0, target: 0, walking: false, running: false, cam: 0, dir: 1, stepT: 0 };
+  const visited = new Set();
   let walkResolve = null;
   let raf = 0;
   let last = 0;
   let isOpen = false;
 
-  function walkTo(x) {
+  function walkTo(x, sprint = false) {
     if (walkResolve) walkResolve(false);
     S.target = x;
+    S.running = sprint;
+    el.svg.classList.toggle("is-running", sprint);
     if (Math.abs(S.target - S.x) < 1) {
       S.x = S.target;
       return Promise.resolve(true);
@@ -289,8 +292,8 @@
         S.v = 0;
         el.guy.classList.toggle("face-left", dir < 0);
       }
-      const max = L.speed;
-      const accel = L.speed * 3.2;
+      const max = L.speed * (S.running ? 2.6 : 1);
+      const accel = L.speed * (S.running ? 6 : 3.2);
       const brake = Math.sqrt(2 * accel * Math.abs(remaining));
       S.v = Math.min(max, S.v + accel * dt, Math.max(brake, 40));
       const step = S.v * dt;
@@ -298,7 +301,8 @@
         S.x = S.target;
         S.v = 0;
         S.walking = false;
-        el.svg.classList.remove("is-walking");
+        el.svg.classList.remove("is-walking", "is-running");
+        S.running = false;
         const r = walkResolve;
         walkResolve = null;
         r && r(true);
@@ -306,7 +310,7 @@
         S.x += dir * step;
         // footstep dust + sound every half cycle
         S.stepT += dt;
-        if (S.stepT > 0.275) {
+        if (S.stepT > (S.running ? 0.17 : 0.275)) {
           S.stepT = 0;
           puff();
           footstep();
@@ -314,8 +318,10 @@
       }
     }
 
-    const camT = clamp(S.x - L.W * L.anchor, 0, L.camMax);
-    S.cam += (camT - S.cam) * (1 - Math.exp(-dt * (reduceMotion ? 30 : 3.6)));
+    // look ahead in the direction of travel so a fast runner never hugs the edge
+    const lead = S.walking ? S.dir * L.W * 0.22 * clamp(S.v / (L.speed * 2.6), 0, 1) : 0;
+    const camT = clamp(S.x - L.W * L.anchor + lead, 0, L.camMax);
+    S.cam += (camT - S.cam) * (1 - Math.exp(-dt * (reduceMotion ? 30 : S.running ? 6 : 3.6)));
 
     el.main.style.transform = `translate3d(${-S.cam}px,0,0)`;
     el.far.style.transform = `translate3d(${-S.cam * L.far}px,0,0)`;
@@ -623,7 +629,9 @@
       if (s.door != null && i !== k) setTimeout(() => run === runId && openDoor(i, false), i === from ? 250 : 0);
     });
 
-    const arrived = await walkTo(L.X[k]);
+    const sprint = visited.has(k) || visited.has(STOPS.length - 1);
+    const arrived = await walkTo(L.X[k], sprint);
+    if (arrived) visited.add(k);
     if (!arrived || run !== runId) return;
 
     el.guy.classList.remove("face-left");
@@ -687,6 +695,8 @@
     S.target = L.start;
     S.v = 0;
     S.walking = false;
+    S.running = false;
+    visited.clear();
     S.cam = 0;
     index = 0;
   }
@@ -760,7 +770,7 @@
       layout();
       S.x = S.target = L.X[index];
       S.walking = false;
-      el.svg.classList.remove("is-walking");
+      el.svg.classList.remove("is-walking", "is-running");
       if (walkResolve) walkResolve(false);
       S.cam = clamp(S.x - L.W * L.anchor, 0, L.camMax);
       updateUI();
