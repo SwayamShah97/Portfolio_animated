@@ -316,6 +316,22 @@ em { font-style: normal; font-weight: 300; color: var(--muted); }
 .preview-shape.b { right: 40px; top: 70px; width: 70px; height: 70px; border-radius: 18px; background: rgba(23, 20, 15, 0.12); animation: spin 8s linear infinite; }
 
 /* =========================================================================
+   How I work
+   ========================================================================= */
+.approach { padding: 6rem var(--pad) 2rem; }
+.approach-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.approach-card {
+  padding: 1.6rem 1.4rem 1.8rem; border-radius: 22px; background: var(--paper); border: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 0.7rem; transition: transform 0.4s var(--ease-out), box-shadow 0.4s;
+}
+.approach-card:hover { transform: translateY(-6px); box-shadow: 0 24px 40px -24px rgba(23, 20, 15, 0.35); }
+.approach-num { font-family: var(--f-mono); font-size: 0.8rem; color: var(--tomato); }
+.approach-card h3 { margin: 0; font-size: 1.35rem; line-height: 1.15; letter-spacing: -0.02em; }
+.approach-card p { margin: 0; color: var(--ink-2); font-size: 0.98rem; }
+@media (max-width: 1000px) { .approach-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .approach-grid { grid-template-columns: 1fr; } }
+
+/* =========================================================================
    About
    ========================================================================= */
 .about { padding: 6rem var(--pad); }

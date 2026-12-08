@@ -6,7 +6,7 @@
 window.PORTFOLIO = {
   name: "Swayam Shah",
   firstName: "Swayam",
-  role: "Software Engineer · Frontend & AI",
+  role: "Software Engineer · Applied AI & Full-stack",
   location: "Sunnyvale, California",
   email: "swayamshah97@gmail.com",
   socials: [
@@ -14,16 +14,36 @@ window.PORTFOLIO = {
     { label: "LinkedIn", url: "https://www.linkedin.com/in/swayam-sshah/" },
   ],
   skills: [
-    "React", "TypeScript", "GraphQL", "Node.js", "Python", "LLMs & RAG",
-    "LangChain", "Prompt engineering", "Tailwind CSS", "Accessibility", "Server-Sent Events", "Swift",
+    "LLM applications", "RAG", "LangChain", "Model Context Protocol", "Prompt engineering", "Python",
+    "Node.js", "React", "TypeScript", "GraphQL", "SSE streaming", "Product analytics", "Swift",
   ],
   stats: [
-    { value: 3, suffix: "+", label: "Years building at Walmart" },
-    { value: 20, suffix: "K+", label: "Sellers reached by my AI tooling" },
-    { value: 7, suffix: "", label: "Products shipped, from chatbots to AI pipelines" },
+    { value: 5, suffix: "", label: "GenAI tools built at Walmart" },
+    { value: 20, suffix: "K+", label: "Sellers served by my AI content pipeline" },
+    { value: 5, suffix: "K+", label: "Sellers on the GenAI assistant I rebuilt" },
   ],
   about:
-    "I'm a software engineer at Walmart building scalable React applications for Seller Center and its chatbot platforms. I care about accessibility, analytics and AI-powered support flows — and about the performance, reusability and small details that make an interface feel effortless.",
+    "I build AI products end to end — from the LLM pipeline and retrieval layer to the streaming UI people actually use. At Walmart I've shipped generative AI tools for sellers, product teams and new hires, working directly with the people who use them and measuring every launch. I ramp fast on unfamiliar stacks, and I care most about the moment a prototype becomes something a business relies on.",
+
+  /* ---------- "How I work" — what an AI / forward deployed team looks for ---------- */
+  approach: [
+    {
+      title: "Prototype to production",
+      body: "Single-handedly rebuilt Walmart's seller GenAI assistant in 15 days, then scaled it from 1,180 to 5,165 sellers at 2× the adoption target.",
+    },
+    {
+      title: "Built with the people who use it",
+      body: "Shipped AI tools for sellers, product teams, support agents and new hires, iterating daily with product and design across locations.",
+    },
+    {
+      title: "Any layer, any stack",
+      body: "Python LLM pipelines, Node orchestration services, React front ends and Swift on iOS. I go wherever the problem is.",
+    },
+    {
+      title: "Measured, not guessed",
+      body: "Led end-to-end Mixpanel analytics with reusable tracking hooks and built dashboards with product, so every launch has a number.",
+    },
+  ],
 
   /* ---------- Door 01 — Education ---------- */
   education: [
@@ -38,7 +58,7 @@ window.PORTFOLIO = {
       years: "Aug 2015 — Jun 2019",
     },
   ],
-  educationBlurb: "Two degrees, two continents — and the point where building for the web went from hobby to career.",
+  educationBlurb: "Two degrees, two continents — and the point where building software went from hobby to career.",
 
   /* ---------- Door 02 — Work (all at Walmart) ---------- */
   company: "Walmart Inc.",
@@ -49,66 +69,93 @@ window.PORTFOLIO = {
   work: [
     {
       company: "AI Meta Title & Description Tags",
-      role: "Software Engineer 3",
+      kind: "Applied AI",
+      role: "LLM content pipeline · Software Engineer 3",
       period: "2025 — Now",
       desc: "An automated pipeline that generates SEO-compliant meta titles and descriptions for 20K+ sellers, using Walmart's LLM Gateway with LangChain for prompt orchestration, parallel processing and quota management.",
       impact: ["−85% manual tagging time", "+14% click-through rate"],
-      tags: ["Node.js", "Python", "LangChain", "LLM Gateway"],
+      tags: ["Python", "Node.js", "LangChain", "LLM Gateway"],
       color: "#2f4bff",
     },
     {
       company: "Prompt Tester",
-      role: "Software Engineer 3",
+      kind: "Applied AI",
+      role: "LLM eval tooling with MCP · Software Engineer 3",
       period: "2025 — Now",
-      desc: "A prompt-testing platform where product teams experiment with AI responses using live MCP server data (SEM, SEO, search analytics) as context, with SSE-streamed progress and secure dynamic rendering of results.",
+      desc: "A prompt-testing platform where product teams experiment with AI responses grounded in live MCP server data (SEM, SEO, search analytics), with SSE-streamed progress and secure dynamic rendering of results.",
       impact: ["−60% prompt testing time", "3.2× internal usage in a quarter"],
-      tags: ["React", "Node.js", "SSE", "MCP"],
+      tags: ["MCP", "React", "Node.js", "SSE"],
       color: "#ff5b37",
     },
     {
       company: "Walmart Creator",
-      role: "Software Engineer 3",
+      kind: "Applied AI",
+      role: "Generative outreach for sellers · Software Engineer 3",
       period: "2025 — Now",
       desc: "Led an AI-powered message generator that writes personalized partnership pitches for marketplace sellers, pulling in seasonal context, product details and brand story.",
       impact: ["+22% seller response rate", "+18% partnership conversions"],
-      tags: ["React", "Node.js", "LLM Gateway"],
+      tags: ["LLM Gateway", "React", "Node.js"],
       color: "#2fcf8f",
     },
     {
       company: "Confluence QA Bot",
-      role: "Software Engineer 3",
+      kind: "Applied AI",
+      role: "RAG assistant · Software Engineer 3",
       period: "2025 — Now",
-      desc: "A RAG-based bot that summarizes Confluence docs and answers onboarding questions.",
+      desc: "A retrieval-augmented bot that summarizes Confluence docs and answers onboarding questions for engineering teams.",
       impact: ["−47% onboarding tickets", "2× self-service efficiency"],
-      tags: ["React", "Python", "LangChain", "RAG"],
+      tags: ["RAG", "LangChain", "Python", "React"],
       color: "#b9a7ff",
     },
     {
-      company: "SupportHub Chatbot",
-      role: "Software Engineer 2",
+      company: "GenAI Accessibility Extension",
+      kind: "Applied AI",
+      role: "AI developer tooling · Software Engineer 2",
       period: "2022 — 2025",
-      desc: "Built the SupportHub chatbot from the ground up with a cross-functional team, covering authenticated and unauthenticated flows.",
-      impact: ["−75% clicks to create a case", "89% model accuracy (from 85%)", "Seller NPS 3.0 → 3.75", "Part of 32% sales growth, Q2 2024"],
-      tags: ["React", "GraphQL", "Mixpanel", "Tailwind"],
+      desc: "An internal GenAI-powered extension that auto-generates aria-label attributes for React components, replacing manual accessibility work and speeding up a11y adoption across Seller Center.",
+      impact: ["Replaced manual aria-labelling", "Faster a11y adoption across Seller Center"],
+      tags: ["LLMs", "Developer tools", "React", "a11y"],
+      color: "#2fcf8f",
+    },
+    {
+      company: "SupportHub Chatbot",
+      kind: "Conversational AI",
+      role: "Seller support assistant · Software Engineer 2",
+      period: "2022 — 2025",
+      desc: "Built the SupportHub chatbot from the ground up with a cross-functional team: authenticated and unauthenticated flows, plus APIs for case creation, case history and issue prediction. Led end-to-end Mixpanel analytics with reusable hooks and dashboards built with product.",
+      impact: ["−75% clicks to create a case", "89% model accuracy (from 85%)", "Miscategorized cases 30% → 20%", "Seller NPS 3.0 → 3.75", "Part of 32% sales growth, Q2 2024"],
+      tags: ["React", "Node.js", "GraphQL", "Mixpanel"],
       color: "#ffc53d",
     },
     {
       company: "Ask Our Assistant",
-      role: "Software Engineer 2",
+      kind: "Conversational AI",
+      role: "GenAI seller assistant · Software Engineer 2",
       period: "2022 — 2025",
-      desc: "Revamped the chatbot UI in 15 days, adding real-time GenAI streaming and personalized seller insights.",
-      impact: ["30% adoption (vs 15% target)", "66% repeat usage", "+34% monthly active users"],
-      tags: ["React", "Redux", "GraphQL", "Mixpanel"],
+      desc: "Single-handedly rebuilt the assistant's UI in 15 days with daily design iterations: SSE token streaming for GenAI answers, personalized insight components (pricing, Pro Seller badge, listing quality), reference articles and inline feedback.",
+      impact: ["1,180 → 5,165 sellers", "30% adoption (vs 15% target)", "66% repeat usage (vs 20%)", "40% of answers personalized", "+34% MAU"],
+      tags: ["SSE streaming", "React", "GraphQL", "Mixpanel"],
       color: "#ff5b37",
     },
     {
-      company: "Walmart.com iOS",
-      role: "Software Engineer 2",
+      company: "Seller Center iOS App",
+      kind: "Platform",
+      role: "Mobile architecture · Software Engineer 2",
       period: "2022 — 2025",
-      desc: "Middleware to pass location to upstream APIs in the Marketplace Pickup flow, UI fixes for seller badges and layouts, and a Coordinator Pattern proof of concept later adopted as the Seller Center mobile app's core navigation.",
-      impact: ["Coordinator Pattern adopted app-wide"],
-      tags: ["Swift", "UIKit"],
+      desc: "Built the orders and item pages in UIKit and SwiftUI, and worked with Walmart's iOS platform team on the app's foundation: a Coordinator + MVVM architecture, from my proof of concept, adopted as its core navigation. Also shipped UI fixes in the walmart.com iOS app.",
+      impact: ["Coordinator pattern adopted app-wide"],
+      tags: ["Swift", "SwiftUI", "UIKit", "MVVM"],
       color: "#2f4bff",
+    },
+    {
+      company: "Search & Orchestration Services",
+      kind: "Platform",
+      role: "Backend services · Software Engineer 2",
+      period: "2022 — 2025",
+      desc: "Contributed to Walmart's search orchestration layer and content layout services, changing how marketplace data flows to downstream services, and shipped the location middleware behind the Marketplace Pickup flow.",
+      impact: ["4 services across search & content layout"],
+      tags: ["Node.js", "Orchestration", "APIs"],
+      color: "#2fcf8f",
     },
   ],
 
@@ -152,7 +199,7 @@ window.PORTFOLIO = {
   tour: {
     intro: [
       "Oh hey, you found the tour! 👋",
-      "I'm Swayam's guide. Three doors, three chapters — let's walk.",
+      "I'm Swayam's guide. He builds AI products end to end — three doors, three chapters. Let's walk.",
     ],
     college: [
       "Door number one. This is where it all started.",
@@ -160,7 +207,7 @@ window.PORTFOLIO = {
     ],
     work: [
       "Door two — the serious business.",
-      "Three-plus years at Walmart: chatbots, Seller Center, and a lot of AI. Have a look!",
+      "Three-plus years at Walmart: GenAI tools for thousands of sellers and the teams behind them, plus the platform work underneath.",
     ],
     personal: [
       "And door three… the after-hours lab.",
