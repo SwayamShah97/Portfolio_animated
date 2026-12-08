@@ -27,12 +27,16 @@
   };
 
   /* ---------- the stops along the hallway ---------- */
+  // Recorded narration: with D.voiceClips on, line n of a stop plays audio/<stop>-<n>.mp3
+  // (e.g. audio/work-2.mp3). A missing clip falls back to the browser voice.
+  const voiced = (id) =>
+    D.tour[id].map((t, i) => (typeof t === "string" && D.voiceClips ? { text: t, audio: `audio/${id}-${i + 1}.mp3` } : t));
   const STOPS = [
-    { id: "intro", label: "Hello", lines: D.tour.intro },
-    { id: "college", label: "Education", door: 0, num: "01", color: "#2f4bff", icon: "cap", lines: D.tour.college },
-    { id: "work", label: "Work", door: 1, num: "02", color: "#ff5b37", icon: "bag", lines: D.tour.work },
-    { id: "personal", label: "Side projects", door: 2, num: "03", color: "#2fcf8f", icon: "rocket", lines: D.tour.personal },
-    { id: "outro", label: "Say hi", door: 3, num: "✦", color: "#ffc53d", icon: "mail", lines: D.tour.outro, exit: true },
+    { id: "intro", label: "Hello", lines: voiced("intro") },
+    { id: "college", label: "Education", door: 0, num: "01", color: "#2f4bff", icon: "cap", lines: voiced("college") },
+    { id: "work", label: "Work", door: 1, num: "02", color: "#ff5b37", icon: "bag", lines: voiced("work") },
+    { id: "personal", label: "Side projects", door: 2, num: "03", color: "#2fcf8f", icon: "rocket", lines: voiced("personal") },
+    { id: "outro", label: "Say hi", door: 3, num: "✦", color: "#ffc53d", icon: "mail", lines: voiced("outro"), exit: true },
   ];
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -452,9 +456,11 @@
     stopVoice();
     if (audio) {
       return new Promise((resolve) => {
+        const fallback = () => speak(text).then(resolve);
         clip = new Audio(audio);
-        clip.onended = clip.onerror = () => resolve();
-        clip.play().catch(() => resolve());
+        clip.onended = () => resolve();
+        clip.onerror = fallback;
+        clip.play().catch((e) => (e && e.name === "NotAllowedError" ? resolve() : fallback()));
       });
     }
     if (!window.speechSynthesis) return Promise.resolve();

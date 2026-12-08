@@ -196,6 +196,8 @@ window.PORTFOLIO = {
      files in an /audio folder, and write the line as an object instead:
        { text: "Door two — the serious business.", audio: "audio/work-1.mp3" }
   */
+  // Set to true once the narration clips are in /audio (see audio/SCRIPT.md).
+  voiceClips: false,
   tour: {
     intro: [
       "Oh hey, you found the tour! 👋",
