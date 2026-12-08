@@ -14,39 +14,64 @@
   // hero guide
   $("#heroGuy").innerHTML = window.characterSVG("is-waving");
 
-  // marquee (duplicated for a seamless loop)
-  const items = D.skills.map((s) => `<span class="marquee-item">${esc(s)}<span class="marquee-star">✦</span></span>`).join("");
-  $("#marquee").innerHTML = items + items + items;
-
-  // work list: jobs + side projects
-  const rows = [
-    ...D.work.map((w) => ({ title: w.company, meta: w.impact && w.impact[0] ? w.impact[0] : w.role, year: w.period, kind: w.kind || "Walmart", color: w.color, tags: w.tags, url: w.url })),
-    ...D.personal.map((p) => ({ title: p.name, meta: p.desc, year: "", kind: "Side project", color: p.color, tags: p.tags, url: p.live || p.code })),
-  ];
-  $("#workList").innerHTML = rows
-    .map(
-      (r, i) => `
-    <li class="work-row reveal" data-i="${i}">
-      <${r.url ? "a" : "div"} class="work-link"${r.url ? ` href="${esc(r.url)}" target="_blank" rel="noopener" data-cursor="View"` : ""}>
-        <span class="work-idx">${String(i + 1).padStart(2, "0")}</span>
-        <span class="work-title">${esc(r.title)}</span>
-        <span class="work-meta">${esc(r.kind === "Side project" ? r.tags.join(" · ") : r.meta)}</span>
-        <span class="work-kind">${esc(r.kind)}</span>
-      </${r.url ? "a" : "div"}>
-    </li>`
-    )
+  // featured work: 3 tiles, each deep-links into the tour's Work door
+  const INK = "#17140f", CREAM = "#fbf8f2";
+  const ART = {
+    // a chat thread with a streaming answer and an insight chip
+    chat: `<svg viewBox="0 0 400 260" aria-hidden="true">
+      <rect class="a-float" x="150" y="34" width="190" height="40" rx="20" fill="${INK}"/>
+      <rect class="a-float" x="172" y="50" width="120" height="8" rx="4" fill="${CREAM}" opacity=".85"/>
+      <g class="a-float a-d1"><rect x="52" y="92" width="236" height="96" rx="22" fill="${CREAM}"/>
+      <rect x="74" y="114" width="168" height="9" rx="4.5" fill="${INK}"/>
+      <rect x="74" y="133" width="134" height="9" rx="4.5" fill="${INK}" opacity=".55"/>
+      <rect class="a-stream" x="74" y="152" width="92" height="9" rx="4.5" fill="${INK}" opacity=".3"/>
+      <circle class="a-blink" cx="178" cy="156.5" r="4.5" fill="${INK}"/></g>
+      <g class="a-float a-d2"><rect x="196" y="200" width="150" height="34" rx="17" fill="${INK}"/>
+      <circle cx="218" cy="217" r="7" fill="${CREAM}"/><rect x="234" y="213" width="90" height="8" rx="4" fill="${CREAM}" opacity=".85"/></g>
+    </svg>`,
+    // listings flow through an LLM node and come out as title + description
+    pipeline: `<svg viewBox="0 0 400 260" aria-hidden="true">
+      ${[58, 108, 158].map((y, i) => `<g class="a-float a-d${i}"><rect x="34" y="${y}" width="74" height="40" rx="10" fill="${CREAM}"/><rect x="46" y="${y + 12}" width="40" height="6" rx="3" fill="${INK}" opacity=".6"/><rect x="46" y="${y + 23}" width="28" height="6" rx="3" fill="${INK}" opacity=".3"/></g>`).join("")}
+      <path class="a-flow" d="M110 78 C150 78 150 130 168 130 M110 128 H168 M110 178 C150 178 150 130 168 130" fill="none" stroke="${INK}" stroke-width="3" stroke-dasharray="6 7"/>
+      <rect x="168" y="96" width="70" height="68" rx="18" fill="${INK}"/>
+      <path class="a-spin" d="M203 112 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5z" fill="${CREAM}"/>
+      <path class="a-flow" d="M240 130 H270" stroke="${INK}" stroke-width="3" stroke-dasharray="6 7"/>
+      <g class="a-float a-d1"><rect x="270" y="78" width="100" height="104" rx="14" fill="${CREAM}"/>
+      <rect x="284" y="94" width="72" height="9" rx="4.5" fill="${INK}"/>
+      <rect x="284" y="116" width="72" height="6" rx="3" fill="${INK}" opacity=".4"/>
+      <rect x="284" y="128" width="60" height="6" rx="3" fill="${INK}" opacity=".4"/>
+      <rect x="284" y="140" width="66" height="6" rx="3" fill="${INK}" opacity=".4"/>
+      <rect x="284" y="160" width="34" height="12" rx="6" fill="${INK}"/></g>
+    </svg>`,
+    // a prompt run against live data, scored with pass/fail checks
+    eval: `<svg viewBox="0 0 400 260" aria-hidden="true">
+      <g class="a-float"><rect x="40" y="40" width="150" height="180" rx="16" fill="${INK}"/>
+      <text x="58" y="70" font-family="Geist Mono, monospace" font-size="13" fill="${CREAM}" opacity=".7">prompt.v3</text>
+      ${[88, 104, 120, 136, 152].map((y, i) => `<rect x="58" y="${y}" width="${[110, 88, 120, 70, 96][i]}" height="7" rx="3.5" fill="${CREAM}" opacity="${i === 3 ? 0.9 : 0.4}"/>`).join("")}
+      <rect x="58" y="180" width="70" height="22" rx="11" fill="${CREAM}"/><text x="71" y="195" font-family="Geist Mono, monospace" font-size="11" fill="${INK}">MCP ●</text></g>
+      <g class="a-float a-d1"><rect x="212" y="40" width="150" height="180" rx="16" fill="${CREAM}"/>
+      ${[0, 1, 2, 3].map((i) => {
+        const y = 72 + i * 38, w = [76, 62, 84, 50][i], ok = i !== 3;
+        return `<circle cx="236" cy="${y}" r="9" fill="${ok ? INK : "none"}" stroke="${INK}" stroke-width="2"/>${ok ? `<path d="M231.5 ${y} l3 3 6-6" stroke="${CREAM}" stroke-width="2.2" fill="none" stroke-linecap="round"/>` : ""}<rect class="a-bar" style="--d:${i * 0.15}s" x="256" y="${y - 5}" width="${w}" height="10" rx="5" fill="${INK}" opacity="${ok ? 0.85 : 0.3}"/>`;
+      }).join("")}</g>
+    </svg>`,
+  };
+  const byName = Object.fromEntries(D.work.map((w) => [w.company, w]));
+  $("#featured").innerHTML = (D.featured || [])
+    .map((f, i) => {
+      const w = byName[f.ref] || {};
+      return `
+    <button type="button" class="feat reveal" data-i="${i}" data-ref="${esc(f.ref)}" style="--fc:${esc(f.color || w.color || "#ff5b37")}" data-cursor="Walk me there">
+      <div class="feat-art">${ART[f.art] || ""}<span class="feat-idx">0${i + 1}</span><span class="feat-kind">${esc(w.kind || "")}</span></div>
+      <div class="feat-body">
+        <h3 class="feat-title">${esc(f.ref)}</h3>
+        <div class="feat-metric"><strong>${esc(f.metric)}</strong><span>${esc(f.metricLabel)}</span></div>
+        <p class="feat-pitch">${esc(f.pitch)}</p>
+        <div class="feat-foot"><span class="feat-tags">${(w.tags || []).slice(0, 3).map(esc).join(" · ")}</span><span class="feat-go">Open in tour <i>→</i></span></div>
+      </div>
+    </button>`;
+    })
     .join("");
-
-  // how I work
-  $("#approachGrid").innerHTML = (D.approach || [])
-    .map((x, i) => `<article class="approach-card reveal" data-i="${i}"><span class="approach-num">0${i + 1}</span><h3>${esc(x.title)}</h3><p>${esc(x.body)}</p></article>`)
-    .join("");
-
-  // about: split into words for the scroll highlight
-  $("#aboutText").innerHTML = D.about
-    .split(" ")
-    .map((w) => `<span class="w">${esc(w)}</span>`)
-    .join(" ");
 
   $("#stats").innerHTML = D.stats
     .map((s) => `<div class="stat reveal"><div class="stat-num"><span data-count="${s.value}">0</span><sup>${esc(s.suffix)}</sup></div><div class="stat-label">${esc(s.label)}</div></div>`)
@@ -151,16 +176,8 @@
     });
   }
 
-  /* ---------- marquee driven by scroll velocity ---------- */
-  const track = $("#marquee");
-  let mx = 0;
-  let lastY = scrollY;
-  let vel = 0;
-
   /* ---------- scroll-linked bits ---------- */
   const nav = $(".nav");
-  const aboutWords = $$("#aboutText .w");
-  const aboutEl = $("#aboutText");
 
   function frame() {
     // cursor
@@ -168,28 +185,12 @@
     cpos.y += (mouse.y - cpos.y) * 0.22;
     cursor.style.transform = `translate3d(${cpos.x}px, ${cpos.y}px, 0)`;
 
-    // marquee
-    const y = scrollY;
-    vel += (y - lastY - vel) * 0.1;
-    lastY = y;
-    if (!reduce) {
-      mx -= 0.6 + Math.abs(vel) * 0.35;
-      const w = track.scrollWidth / 3;
-      if (-mx >= w) mx += w;
-      track.style.transform = `translate3d(${mx}px,0,0) skewX(${Math.max(-12, Math.min(12, -vel * 0.4))}deg)`;
-    }
-
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 
   function onScroll() {
     nav.classList.toggle("is-scrolled", scrollY > 40);
-    // about text highlight
-    const r = aboutEl.getBoundingClientRect();
-    const p = (innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.35);
-    const n = Math.floor(Math.max(0, Math.min(1, p)) * aboutWords.length);
-    aboutWords.forEach((w, i) => w.classList.toggle("on", i < n));
   }
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -222,4 +223,7 @@
   /* ---------- open the tour ---------- */
   $("#openTour").addEventListener("click", (e) => window.HallwayTour.open(e.currentTarget));
   $("#heroGuide").addEventListener("click", (e) => window.HallwayTour.open(e.currentTarget));
+  $("#navTour").addEventListener("click", (e) => window.HallwayTour.open(e.currentTarget));
+  $("#moreWork").addEventListener("click", (e) => window.HallwayTour.open(e.currentTarget, { stop: "work" }));
+  $$(".feat").forEach((b) => b.addEventListener("click", () => window.HallwayTour.open(b, { stop: "work", focus: b.dataset.ref })));
 })();

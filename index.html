@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Swayam Shah — Applied AI Engineer</title>
-  <meta name="claude:search" content="An applied AI engineer portfolio with clean bold type, a cream and tomato palette, a skills marquee, a work list and a contact footer. A Take the tour button opens an animated hallway where an illustrated guide walks along, talks in speech bubbles and opens doors revealing college, work experience and side projects. Personal site, interactive resume, animated portfolio." />
+  <meta name="claude:search" content="An applied AI engineer portfolio with clean bold type, a cream and tomato palette, an impact stats strip, three featured project tiles with illustrated art and a contact footer. A Take the tour button opens an animated hallway where an illustrated guide walks along, talks in speech bubbles and opens doors revealing college, work experience and side projects. Personal site, interactive resume, animated portfolio." />
   <meta name="description" content="Swayam Shah, applied AI engineer at Walmart shipping LLM products from prototype to production." />
   <meta name="theme-color" content="#f3ede2" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23ff5b37'/%3E%3C/svg%3E" />
@@ -33,7 +33,7 @@
     </a>
     <nav class="nav-links">
       <a href="#work" class="roll"><span data-text="Work">Work</span></a>
-      <a href="#about" class="roll"><span data-text="About">About</span></a>
+      <button type="button" class="roll nav-tour" id="navTour"><span data-text="Tour">Tour</span></button>
       <a href="#contact" class="roll"><span data-text="Contact">Contact</span></a>
       <a href="resume/Swayam_Shah_Resume.pdf" target="_blank" rel="noopener" class="roll"><span data-text="Resume ↗">Resume ↗</span></a>
     </nav>
@@ -78,38 +78,23 @@
       <div class="hero-scroll"><span>Scroll</span><i></i></div>
     </section>
 
-    <!-- MARQUEE -->
-    <section class="marquee" aria-label="Skills">
-      <div class="marquee-track" id="marquee"></div>
+    <!-- PROOF -->
+    <section class="proof" aria-label="Impact at a glance">
+      <div class="stats" id="stats"></div>
     </section>
 
-    <!-- WORK -->
+    <!-- FEATURED WORK -->
     <section class="work" id="work">
       <div class="section-head">
         <span class="section-num">(01)</span>
-        <h2 class="section-title reveal">Selected <em>work</em></h2>
-        <p class="section-note reveal">Applied AI and platform work at Walmart. Take the tour for the full story.</p>
+        <h2 class="section-title reveal">Featured <em>work</em></h2>
+        <p class="section-note reveal">Three AI products I shipped at Walmart. Click one to walk to it in the tour.</p>
       </div>
-      <ul class="work-list" id="workList"></ul>
-    </section>
-
-    <!-- HOW I WORK -->
-    <section class="approach" id="approach">
-      <div class="section-head">
-        <span class="section-num">(02)</span>
-        <h2 class="section-title reveal">How I <em>work</em></h2>
-      </div>
-      <div class="approach-grid" id="approachGrid"></div>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="about" id="about">
-      <div class="section-head">
-        <span class="section-num">(03)</span>
-        <h2 class="section-title reveal">About <em>me</em></h2>
-      </div>
-      <p class="about-text" id="aboutText"></p>
-      <div class="stats" id="stats"></div>
+      <div class="feat-grid" id="featured"></div>
+      <button class="feat-more reveal" id="moreWork" data-cursor="Let's go">
+        <span>Six more projects, plus education and side projects, in the tour</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
     </section>
 
     <!-- CONTACT -->

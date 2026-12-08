@@ -535,3 +535,7 @@ div.t-job:hover { transform: none; box-shadow: none; }
 
 .t-panel-title em { color: inherit; opacity: 0.8; }
 .t-job-role { font-weight: 500; font-size: 1rem; color: var(--muted); }
+
+/* work card highlighted when the tour is opened from a homepage tile */
+.t-job.is-focus { box-shadow: 0 0 0 3px var(--jc), 6px 6px 0 var(--ink); animation: t-focus 1.4s var(--ease-out) 0.9s 2; }
+@keyframes t-focus { 50% { box-shadow: 0 0 0 7px var(--jc), 6px 6px 0 var(--ink); } }

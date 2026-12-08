@@ -523,7 +523,7 @@
             const tag = w.url ? "a" : "div";
             const attrs = w.url ? ` href="${esc(w.url)}" target="_blank" rel="noopener"` : "";
             return item(`
-            <${tag} class="t-job"${attrs} style="--jc:${esc(w.color)}">
+            <${tag} class="t-job"${attrs} data-ref="${esc(w.company)}" style="--jc:${esc(w.color)}">
               <div class="t-job-top"><span class="t-job-co">${esc(w.company)}</span><span class="t-job-period">${esc(w.period)}</span></div>
               <div class="t-job-role">${esc(w.role)}</div>
               <p class="t-job-desc">${esc(w.desc)}</p>
@@ -583,6 +583,18 @@
       p.classList.add("is-on");
       root.classList.add("has-panel");
     });
+    if (focusRef && stop.id === "work") {
+      const card = [...p.querySelectorAll(".t-job")].find((n) => n.dataset.ref === focusRef);
+      focusRef = null;
+      if (card) {
+        card.classList.add("is-focus");
+        const body = p.querySelector(".t-panel-body");
+        setTimeout(() => {
+          const top = card.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - 16;
+          body.scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
+        }, 700);
+      }
+    }
   }
 
   function hidePanel() {
@@ -602,6 +614,8 @@
      Director — runs the choreography for each stop
      ======================================================================= */
   let index = 0;
+  let jump = false; // sprint straight to a stop when opened from a homepage tile
+  let focusRef = null; // work card to highlight once the Work panel opens
 
   function updateUI() {
     el.steps.forEach((b, i) => b.classList.toggle("is-active", i === index));
@@ -629,7 +643,8 @@
       if (s.door != null && i !== k) setTimeout(() => run === runId && openDoor(i, false), i === from ? 250 : 0);
     });
 
-    const sprint = visited.has(k) || visited.has(STOPS.length - 1);
+    const sprint = jump || visited.has(k) || visited.has(STOPS.length - 1);
+    jump = false;
     const arrived = await walkTo(L.X[k], sprint);
     if (arrived) visited.add(k);
     if (!arrived || run !== runId) return;
@@ -701,7 +716,8 @@
     index = 0;
   }
 
-  function open(originEl) {
+  // opts: { stop: "work", focus: "<work item company>" } to start at a door
+  function open(originEl, opts = {}) {
     if (!built) build();
     lastFocus = document.activeElement;
     if (originEl) {
@@ -729,9 +745,15 @@
       el.dark.classList.add("is-flicker");
     }, reduceMotion ? 0 : 700);
     setTimeout(() => {
-      if (isOpen) goTo(0);
-      el.close.focus({ preventScroll: true });
+      if (!isOpen) return;
+      const k = opts.stop ? STOPS.findIndex((s) => s.id === opts.stop) : 0;
+      if (k > 0) {
+        jump = true;
+        focusRef = opts.focus || null;
+        goTo(k);
+      } else goTo(0);
     }, reduceMotion ? 50 : 1500);
+    setTimeout(() => isOpen && el.close.focus({ preventScroll: true }), reduceMotion ? 50 : 1500);
   }
 
   function close() {

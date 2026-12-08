@@ -13,35 +13,35 @@ window.PORTFOLIO = {
     { label: "GitHub", url: "https://github.com/SwayamShah97" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/swayam-sshah/" },
   ],
-  skills: [
-    "LLM applications", "RAG", "LangChain", "Model Context Protocol", "Prompt engineering", "Python",
-    "Node.js", "React", "TypeScript", "GraphQL", "SSE streaming", "Product analytics", "Swift",
-  ],
   stats: [
     { value: 5, suffix: "", label: "GenAI tools built at Walmart" },
     { value: 20, suffix: "K+", label: "Sellers served by my AI content pipeline" },
     { value: 5, suffix: "K+", label: "Sellers on the GenAI assistant I rebuilt" },
   ],
-  about:
-    "I build AI products end to end — from the LLM pipeline and retrieval layer to the streaming UI people actually use. At Walmart I've shipped generative AI tools for sellers, product teams and new hires, working directly with the people who use them and measuring every launch. I ramp fast on unfamiliar stacks, and I care most about the moment a prototype becomes something a business relies on.",
-
-  /* ---------- "How I work" — what an AI / forward deployed team looks for ---------- */
-  approach: [
+  // Homepage: 3 featured projects. `ref` must match a work item's `company`;
+  // clicking a tile opens the tour at the Work door with that project highlighted.
+  featured: [
     {
-      title: "Prototype to production",
-      body: "Single-handedly rebuilt Walmart's seller GenAI assistant in 15 days, then scaled it from 1,180 to 5,165 sellers at 2× the adoption target.",
+      ref: "Ask Our Assistant",
+      art: "chat",
+      metric: "1,180 → 5,165",
+      metricLabel: "sellers using it",
+      pitch: "Rebuilt Walmart's GenAI seller assistant on my own in 15 days, with streamed answers, personalized insights and inline feedback. Adoption hit 2× the target.",
     },
     {
-      title: "Built with the people who use it",
-      body: "Shipped AI tools for sellers, product teams, support agents and new hires, iterating daily with product and design across locations.",
+      ref: "AI Meta Title & Description Tags",
+      art: "pipeline",
+      metric: "20K+",
+      metricLabel: "sellers covered",
+      pitch: "An LLM pipeline that writes SEO titles and descriptions at marketplace scale, with prompt orchestration, parallel runs and quota management. Manual tagging time dropped 85%.",
     },
     {
-      title: "Any layer, any stack",
-      body: "Python LLM pipelines, Node orchestration services, React front ends and Swift on iOS. I go wherever the problem is.",
-    },
-    {
-      title: "Measured, not guessed",
-      body: "Led end-to-end Mixpanel analytics with reusable tracking hooks and built dashboards with product, so every launch has a number.",
+      ref: "Prompt Tester",
+      art: "eval",
+      color: "#ffc53d", // optional: overrides the work item's color for the tile
+      metric: "−60%",
+      metricLabel: "prompt testing time",
+      pitch: "Eval tooling where product teams test prompts against live MCP data (SEM, SEO, search) before anything ships. Internal usage grew 3.2× in a quarter.",
     },
   ],
 
