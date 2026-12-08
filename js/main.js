@@ -137,24 +137,6 @@
     });
   }
 
-  /* ---------- work row floating preview ---------- */
-  const preview = $("#preview");
-  const pInner = $("#previewInner");
-  const ppos = { x: mouse.x, y: mouse.y, vx: 0 };
-  if (fine) {
-    $$(".work-row").forEach((row) => {
-      row.addEventListener("pointerenter", () => {
-        const r = rows[+row.dataset.i];
-        pInner.style.background = `linear-gradient(135deg, ${r.color}, ${r.color}cc)`;
-        pInner.innerHTML = `<span class="preview-shape"></span><span class="preview-shape b"></span>
-          <div class="preview-tags">${r.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
-          <div class="preview-big">${esc(r.title.slice(0, 2))}</div>`;
-        preview.classList.add("is-on");
-      });
-      row.addEventListener("pointerleave", () => preview.classList.remove("is-on"));
-    });
-  }
-
   /* ---------- marquee driven by scroll velocity ---------- */
   const track = $("#marquee");
   let mx = 0;
@@ -171,13 +153,6 @@
     cpos.x += (mouse.x - cpos.x) * 0.22;
     cpos.y += (mouse.y - cpos.y) * 0.22;
     cursor.style.transform = `translate3d(${cpos.x}px, ${cpos.y}px, 0)`;
-
-    // preview follows with lag + tilts with velocity
-    const dx = mouse.x - ppos.x;
-    ppos.x += dx * 0.12;
-    ppos.y += (mouse.y - ppos.y) * 0.12;
-    preview.style.transform = `translate3d(${ppos.x}px, ${ppos.y}px, 0)`;
-    pInner.style.setProperty("--rot", `${Math.max(-14, Math.min(14, dx * 0.08))}deg`);
 
     // marquee
     const y = scrollY;

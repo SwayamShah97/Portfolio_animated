@@ -142,7 +142,13 @@ window.PORTFOLIO = {
     },
   ],
 
-  /* ---------- What the guide says at each stop ---------- */
+  /* ---------- What the guide says at each stop ----------
+     With the 🔊 button on, the guide reads each line in the most natural
+     male voice the visitor's device has. For a real human voice on every
+     device, record each line (yourself, or with an AI voice tool), drop the
+     files in an /audio folder, and write the line as an object instead:
+       { text: "Door two — the serious business.", audio: "audio/work-1.mp3" }
+  */
   tour: {
     intro: [
       "Oh hey, you found the tour! 👋",

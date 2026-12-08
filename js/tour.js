@@ -363,13 +363,15 @@
   let runId = 0;
   let skipTyping = false;
 
-  async function say(text, run) {
+  async function say(line, run) {
+    const text = typeof line === "string" ? line : line.text;
+    const audio = typeof line === "string" ? null : line.audio;
     el.bubble.classList.add("is-on");
     el.bubbleText.textContent = "";
     el.caret.style.display = "";
     el.svg.classList.add("is-talking");
     skipTyping = false;
-    const spoken = speak(text);
+    const spoken = speak(text, audio);
     const chars = [...text];
     for (let i = 0; i < chars.length; i++) {
       if (run !== runId) return false;
@@ -381,7 +383,7 @@
       const c = chars[i];
       await wait(c === "." || c === "!" || c === "?" ? 220 : c === "," || c === "—" ? 120 : 22);
     }
-    await Promise.race([spoken, wait(skipTyping ? 0 : 6000)]);
+    await Promise.race([spoken, wait(skipTyping ? 0 : audio ? 20000 : 8000)]);
     if (run !== runId) return false;
     el.svg.classList.remove("is-talking");
     el.caret.style.display = "none";
@@ -404,16 +406,58 @@
     if (soundOn && !actx && (window.AudioContext || window.webkitAudioContext)) {
       actx = new (window.AudioContext || window.webkitAudioContext)();
     }
-    if (!soundOn && window.speechSynthesis) speechSynthesis.cancel();
+    if (!soundOn) stopVoice();
   }
 
-  function speak(text) {
-    if (!soundOn || !window.speechSynthesis) return Promise.resolve();
-    speechSynthesis.cancel();
+  /* Voice: a recorded clip if the line has one, otherwise the most natural
+     male voice this device offers (Edge/Windows "Natural" voices, Apple
+     "Enhanced"/"Premium" voices and Google UK Male sound the most human). */
+  const MALE = /andrew|brian|guy|christopher|eric|davis|roger|steffan|ryan|thomas|william|liam|daniel|evan|aaron|alex|tom|fred|oliver|arthur|reed|rishi|nathan|google uk english male|\bmale\b/i;
+  const FEMALE = /female|samantha|victoria|karen|zira|aria|jenny|emma|ava|michelle|sonia|libby|moira|tessa|fiona|susan|serena|allison|nicky|zoe|google us english$/i;
+  let voice = null;
+  function pickVoice() {
+    if (!window.speechSynthesis) return;
+    const all = speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang));
+    let best = null, bestScore = -Infinity;
+    for (const v of all) {
+      let sc = 0;
+      if (/natural|neural|premium|enhanced|online/i.test(v.name)) sc += 50;
+      if (MALE.test(v.name)) sc += 30;
+      if (FEMALE.test(v.name)) sc -= 60;
+      if (/en[-_](us|gb)/i.test(v.lang)) sc += 5;
+      if (/novelty|whisper|bad news|bells|boing|bubbles|cellos|zarvox|trinoids|organ|superstar|albert|jester|wobble|grandpa|grandma|junior|ralph|bahh/i.test(v.name)) sc -= 200;
+      if (sc > bestScore) { bestScore = sc; best = v; }
+    }
+    voice = best;
+  }
+  if (window.speechSynthesis) {
+    pickVoice();
+    speechSynthesis.addEventListener?.("voiceschanged", pickVoice);
+  }
+
+  let clip = null;
+  function stopVoice() {
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    if (clip) { clip.pause(); clip = null; }
+  }
+
+  function speak(text, audio) {
+    if (!soundOn) return Promise.resolve();
+    stopVoice();
+    if (audio) {
+      return new Promise((resolve) => {
+        clip = new Audio(audio);
+        clip.onended = clip.onerror = () => resolve();
+        clip.play().catch(() => resolve());
+      });
+    }
+    if (!window.speechSynthesis) return Promise.resolve();
+    if (!voice) pickVoice();
     return new Promise((resolve) => {
-      const u = new SpeechSynthesisUtterance(text.replace(/[^\p{L}\p{N}\s.,!?'’—-]/gu, ""));
-      u.rate = 1.05;
-      u.pitch = 1.1;
+      const u = new SpeechSynthesisUtterance(text.replace(/[^\p{L}\p{N}\s.,!?'’—-]/gu, "").replace(/—/g, ", "));
+      if (voice) { u.voice = voice; u.lang = voice.lang; }
+      u.rate = 0.98;
+      u.pitch = 0.92;
       u.onend = u.onerror = () => resolve();
       speechSynthesis.speak(u);
     });
@@ -572,7 +616,7 @@
     updateUI();
     hidePanel();
     hideBubble();
-    if (window.speechSynthesis) speechSynthesis.cancel();
+    stopVoice();
 
     // close the door we're walking away from (a beat later, feels natural)
     STOPS.forEach((s, i) => {
@@ -685,7 +729,7 @@
     isOpen = false;
     runId++;
     if (walkResolve) walkResolve(false);
-    if (window.speechSynthesis) speechSynthesis.cancel();
+    stopVoice();
     root.classList.remove("is-open");
     root.setAttribute("aria-hidden", "true");
     document.body.classList.remove("tour-open");
