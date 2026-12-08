@@ -207,7 +207,7 @@ window.PORTFOLIO = {
     ],
     work: [
       "Door two — the serious business.",
-      "Three-plus years at Walmart: GenAI tools for thousands of sellers and the teams behind them, plus the platform work underneath.",
+      "Four-plus years at Walmart: GenAI tools for thousands of sellers and the teams behind them, plus the platform work underneath.",
     ],
     personal: [
       "And door three… the after-hours lab.",
