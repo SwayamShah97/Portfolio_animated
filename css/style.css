@@ -14,9 +14,9 @@
   --mint: #2fcf8f;
   --lilac: #b9a7ff;
 
-  --f-display: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-serif: "Instrument Serif", ui-serif, Georgia, serif;
-  --f-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --f-display: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-serif: var(--f-display);
+  --f-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-io: cubic-bezier(0.77, 0, 0.18, 1);
@@ -45,7 +45,7 @@ body.is-loading, body.tour-open { overflow: hidden; }
 
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+em { font-style: normal; font-weight: 300; color: var(--muted); }
 ::selection { background: var(--tomato); color: var(--paper); }
 
 :focus-visible { outline: 2px solid var(--cobalt); outline-offset: 4px; border-radius: 6px; }
@@ -71,8 +71,8 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
   transition: clip-path 1.1s var(--ease-io);
 }
 .loader.is-done { clip-path: inset(0 0 100% 0 round 0 0 50% 50%); }
-.loader-num { font-size: clamp(5rem, 22vw, 18rem); font-weight: 700; line-height: 0.8; letter-spacing: -0.06em; }
-.loader-num::after { content: "%"; font-family: var(--f-serif); font-style: italic; font-weight: 400; font-size: 0.35em; margin-left: 0.1em; color: var(--tomato); }
+.loader-num { font-size: clamp(5rem, 22vw, 18rem); font-weight: 700; line-height: 0.8; letter-spacing: -0.045em; }
+.loader-num::after { content: "%"; font-family: var(--f-serif); font-style: normal; font-weight: 400; font-size: 0.35em; margin-left: 0.1em; color: var(--tomato); }
 .loader-word { margin-top: 1rem; font-family: var(--f-mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.15em; opacity: 0.6; }
 
 /* =========================================================================
@@ -133,7 +133,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
 /* rolling text links */
 .roll { display: inline-block; overflow: hidden; vertical-align: top; }
 .roll span { display: inline-block; position: relative; transition: transform 0.5s var(--ease-out); }
-.roll span::after { content: attr(data-text); position: absolute; left: 0; top: 100%; font-family: var(--f-serif); font-style: italic; font-weight: 400; }
+.roll span::after { content: attr(data-text); position: absolute; left: 0; top: 100%; font-family: var(--f-serif); font-style: normal; font-weight: 400; }
 .roll:hover span { transform: translateY(-100%); }
 
 /* =========================================================================
@@ -148,16 +148,16 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
   font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
 }
 .hero-title {
-  margin: 0; font-weight: 700; font-size: clamp(3.2rem, min(11.2vw, 15.5vh), 12.5rem);
-  line-height: 0.88; letter-spacing: -0.055em;
+  margin: 0; font-weight: 700; font-size: clamp(2.6rem, min(8.2vw, 13vh), 9.5rem);
+  line-height: 0.95; letter-spacing: -0.045em;
 }
-.hero-title em { font-size: 1.04em; letter-spacing: -0.035em; padding-right: 0.04em; }
+
 .line { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
 .line-in { display: inline-block; transform: translateY(110%) rotate(4deg); transform-origin: left bottom; transition: transform 1.2s var(--ease-out); }
 .line:nth-child(2) .line-in { transition-delay: 0.08s; }
 .line:nth-child(3) .line-in { transition-delay: 0.16s; }
 .is-ready .line-in { transform: none; }
-.line:nth-child(2) { padding-left: 8vw; }
+
 .dot { color: var(--tomato); }
 
 .sticker {
@@ -242,7 +242,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
   display: flex; align-items: center; gap: 2.2rem; padding-right: 2.2rem;
   font-size: clamp(1.8rem, 4.5vw, 3.6rem); font-weight: 700; letter-spacing: -0.03em; white-space: nowrap;
 }
-.marquee-item:nth-child(even) { font-family: var(--f-serif); font-style: italic; font-weight: 400; }
+.marquee-item:nth-child(even) { font-weight: 300; }
 .marquee-star { color: var(--tomato); font-size: 0.6em; display: inline-block; animation: spin 5s linear infinite; }
 
 /* =========================================================================
@@ -250,7 +250,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
    ========================================================================= */
 .section-head { display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: 1.5rem; margin-bottom: 3rem; }
 .section-num { font-family: var(--f-mono); font-size: 0.85rem; color: var(--muted); padding-bottom: 0.9rem; }
-.section-title { margin: 0; font-size: clamp(2.6rem, 7vw, 6.5rem); line-height: 0.9; letter-spacing: -0.05em; font-weight: 700; }
+.section-title { margin: 0; font-size: clamp(2.6rem, 7vw, 6.5rem); line-height: 0.9; letter-spacing: -0.04em; font-weight: 700; }
 .section-note { margin: 0; color: var(--muted); max-width: 16rem; text-align: right; padding-bottom: 0.6rem; }
 
 .reveal { opacity: 0; transform: translateY(40px); transition: 1s var(--ease-out); }
@@ -299,7 +299,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
   color: var(--ink); box-shadow: 0 30px 60px -20px rgba(23, 20, 15, 0.45);
 }
 .preview.is-on .preview-inner { transform: scale(1) rotate(var(--rot, 0deg)); }
-.preview-big { font-size: 5.5rem; font-weight: 800; line-height: 0.8; letter-spacing: -0.06em; }
+.preview-big { font-size: 5.5rem; font-weight: 800; line-height: 0.8; letter-spacing: -0.045em; }
 .preview-tags { display: flex; gap: 0.35rem; flex-wrap: wrap; }
 .preview-tags span { font-size: 0.72rem; font-weight: 600; padding: 0.25rem 0.55rem; border-radius: 99px; background: rgba(255, 255, 255, 0.55); }
 .preview-shape { position: absolute; right: -30px; top: -30px; width: 150px; height: 150px; border-radius: 50%; background: rgba(255, 255, 255, 0.28); }
@@ -318,7 +318,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
 .stat { padding: 2rem 1.5rem 0 0; }
 .stat + .stat { border-left: 1px solid var(--line); padding-left: 1.5rem; }
-.stat-num { font-size: clamp(3rem, 7vw, 6rem); font-weight: 700; letter-spacing: -0.06em; line-height: 1; }
+.stat-num { font-size: clamp(3rem, 7vw, 6rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1; }
 .stat-num sup { color: var(--tomato); font-size: 0.45em; vertical-align: top; position: relative; top: 0.15em; }
 .stat-label { color: var(--muted); margin-top: 0.5rem; }
 
@@ -330,11 +330,11 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
   border-radius: clamp(24px, 4vw, 56px) clamp(24px, 4vw, 56px) 0 0; margin-top: 4rem;
 }
 .contact-kicker { font-family: var(--f-mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(243, 237, 226, 0.6); margin: 0 0 1.5rem; }
-.contact-big { display: block; font-size: clamp(3rem, 11vw, 11.5rem); line-height: 0.88; letter-spacing: -0.06em; font-weight: 700; }
-.contact-row { display: block; overflow: hidden; }
+.contact-big { display: block; font-size: clamp(2.6rem, 9vw, 9.5rem); line-height: 0.88; letter-spacing: -0.045em; font-weight: 700; }
+.contact-row { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
 .contact-row .ch { display: inline-block; transition: transform 0.5s var(--ease-back), color 0.3s; }
 .contact-big:hover .ch { transform: translateY(-0.08em); color: var(--tomato); }
-.contact-big em { color: var(--sun); }
+.contact-big em { color: var(--sun); font-weight: 300; }
 .contact-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; margin: 4rem 0 5rem; }
 .contact-email {
   display: inline-block; font-size: clamp(1.2rem, 2.5vw, 2rem); font-weight: 600; padding: 1rem 1.8rem; border-radius: 99px;

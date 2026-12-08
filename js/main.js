@@ -60,12 +60,21 @@
       [...node.childNodes].forEach((n) => {
         if (n.nodeType === 3) {
           const frag = document.createDocumentFragment();
-          [...n.textContent].forEach((ch) => {
-            const s = document.createElement("span");
-            s.className = "ch";
-            s.textContent = ch === " " ? " " : ch;
-            s.style.transitionDelay = `${i++ * 0.02}s`;
-            frag.appendChild(s);
+          // group letters into words so lines only break between words
+          n.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) return frag.appendChild(document.createTextNode(" "));
+            const w = document.createElement("span");
+            w.style.whiteSpace = "nowrap";
+            w.style.display = "inline-block";
+            [...part].forEach((ch) => {
+              const s = document.createElement("span");
+              s.className = "ch";
+              s.textContent = ch;
+              s.style.transitionDelay = `${i++ * 0.02}s`;
+              w.appendChild(s);
+            });
+            frag.appendChild(w);
           });
           n.replaceWith(frag);
         } else walk(n);
