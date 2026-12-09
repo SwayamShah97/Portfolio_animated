@@ -73,9 +73,6 @@
     })
     .join("");
 
-  $("#stats").innerHTML = D.stats
-    .map((s) => `<div class="stat reveal"><div class="stat-num"><span data-count="${s.value}">0</span><sup>${esc(s.suffix)}</sup></div><div class="stat-label">${esc(s.label)}</div></div>`)
-    .join("");
 
   // contact
   const mail = `mailto:${D.email}`;
@@ -195,30 +192,19 @@
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  /* ---------- reveal on view + count-ups ---------- */
+  /* ---------- reveal on view ---------- */
   const io = new IntersectionObserver(
     (entries) =>
       entries.forEach((e) => {
         if (!e.isIntersecting) return;
         e.target.classList.add("is-in");
         e.target.style.transitionDelay = `${(+e.target.dataset.i || 0) * 0.05}s`;
-        const c = e.target.querySelector("[data-count]");
-        if (c) countUp(c);
         io.unobserve(e.target);
       }),
     { threshold: 0.15 }
   );
   $$(".reveal").forEach((n) => io.observe(n));
 
-  function countUp(n) {
-    const to = +n.dataset.count;
-    const t0 = performance.now();
-    (function step(t) {
-      const p = Math.min(1, (t - t0) / 1400);
-      n.textContent = Math.round(to * (1 - Math.pow(1 - p, 4)));
-      if (p < 1) requestAnimationFrame(step);
-    })(t0);
-  }
 
   /* ---------- open the tour ---------- */
   $("#openTour").addEventListener("click", (e) => window.HallwayTour.open(e.currentTarget));

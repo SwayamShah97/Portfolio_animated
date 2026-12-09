@@ -254,14 +254,9 @@ em { font-style: normal; font-weight: 300; color: var(--muted); }
 .reveal.is-in { opacity: 1; transform: none; }
 
 /* =========================================================================
-   Proof strip (impact numbers)
-   ========================================================================= */
-.proof { padding: 2rem var(--pad) 0; }
-
-/* =========================================================================
    Featured work
    ========================================================================= */
-.work { padding: 6rem var(--pad) 4rem; }
+.work { padding: 3rem var(--pad) 4rem; }
 .feat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 .feat {
   all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column;
@@ -333,12 +328,6 @@ em { font-style: normal; font-weight: 300; color: var(--muted); }
   .feat-art { width: 44%; aspect-ratio: auto; flex: none; }
 }
 
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
-.stat { padding: 2rem 1.5rem 0 0; }
-.stat + .stat { border-left: 1px solid var(--line); padding-left: 1.5rem; }
-.stat-num { font-size: clamp(3rem, 7vw, 6rem); font-weight: 700; letter-spacing: -0.045em; line-height: 1; }
-.stat-num sup { color: var(--tomato); font-size: 0.45em; vertical-align: top; position: relative; top: 0.15em; }
-.stat-label { color: var(--muted); margin-top: 0.5rem; }
 
 /* =========================================================================
    Contact
@@ -382,10 +371,7 @@ em { font-style: normal; font-weight: 300; color: var(--muted); }
   .hero-scroll { display: none; }
   .section-head { grid-template-columns: 1fr; gap: 0.5rem; }
   .section-note { text-align: left; }
-  .stats { grid-template-columns: 1fr; }
-  .stat + .stat { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
-  .stat { padding-bottom: 1.5rem; }
-}
+    }
 @media (max-width: 480px) {
   .nav-status { font-size: 0.75rem; padding: 0.35rem 0.7rem; }
   .btn-tour { font-size: 0.98rem; }

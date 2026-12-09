@@ -13,11 +13,6 @@ window.PORTFOLIO = {
     { label: "GitHub", url: "https://github.com/SwayamShah97" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/swayam-sshah/" },
   ],
-  stats: [
-    { value: 5, suffix: "", label: "GenAI tools built at Walmart" },
-    { value: 20, suffix: "K+", label: "Sellers served by my AI content pipeline" },
-    { value: 5, suffix: "K+", label: "Sellers on the GenAI assistant I rebuilt" },
-  ],
   // Homepage: 3 featured projects. `ref` must match a work item's `company`;
   // clicking a tile opens the tour at the Work door with that project highlighted.
   featured: [
