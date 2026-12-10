@@ -133,12 +133,6 @@
     }, 200);
   })(start);
 
-  /* ---------- clock ---------- */
-  const clock = $("#clock");
-  const tickClock = () => (clock.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
-  tickClock();
-  setInterval(tickClock, 15000);
-
   /* ---------- custom cursor ---------- */
   const cursor = $("#cursor");
   const label = $("#cursorLabel");
