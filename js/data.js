@@ -181,7 +181,7 @@ window.PORTFOLIO = {
        { text: "Door two — the serious business.", audio: "audio/work-1.mp3" }
   */
   // Set to true once the narration clips are in /audio (see audio/SCRIPT.md).
-  voiceClips: false,
+  voiceClips: true,
   tour: {
     intro: [
       "Oh hey, you found the tour! 👋",

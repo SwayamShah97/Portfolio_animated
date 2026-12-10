@@ -1,5 +1,7 @@
 # Narration script
 
+The current clips were generated with the free, open-source Kokoro voice **bm_lewis** using `tools/gen_voice.py`. Change a line in `js/data.js`, then re-run that script so audio and bubbles stay in sync.
+
 Generate one MP3 per line with the **same voice and speed** for all of them, name each file exactly as shown, and put them in this `audio/` folder. Then set `voiceClips: true` in `js/data.js`.
 
 Voice tip: pick a deep, warm, slower "documentary narrator" stock voice. Emoji are left out on purpose, so paste the text as written.
