@@ -43,17 +43,22 @@
       <rect x="284" y="140" width="66" height="6" rx="3" fill="${INK}" opacity=".4"/>
       <rect x="284" y="160" width="34" height="12" rx="6" fill="${INK}"/></g>
     </svg>`,
-    // a prompt run against live data, scored with pass/fail checks
-    eval: `<svg viewBox="0 0 400 260" aria-hidden="true">
-      <g class="a-float"><rect x="40" y="40" width="150" height="180" rx="16" fill="${INK}"/>
-      <text x="58" y="70" font-family="Geist Mono, monospace" font-size="13" fill="${CREAM}" opacity=".7">prompt.v3</text>
-      ${[88, 104, 120, 136, 152].map((y, i) => `<rect x="58" y="${y}" width="${[110, 88, 120, 70, 96][i]}" height="7" rx="3.5" fill="${CREAM}" opacity="${i === 3 ? 0.9 : 0.4}"/>`).join("")}
-      <rect x="58" y="180" width="70" height="22" rx="11" fill="${CREAM}"/><text x="71" y="195" font-family="Geist Mono, monospace" font-size="11" fill="${INK}">MCP ●</text></g>
-      <g class="a-float a-d1"><rect x="212" y="40" width="150" height="180" rx="16" fill="${CREAM}"/>
-      ${[0, 1, 2, 3].map((i) => {
-        const y = 72 + i * 38, w = [76, 62, 84, 50][i], ok = i !== 3;
-        return `<circle cx="236" cy="${y}" r="9" fill="${ok ? INK : "none"}" stroke="${INK}" stroke-width="2"/>${ok ? `<path d="M231.5 ${y} l3 3 6-6" stroke="${CREAM}" stroke-width="2.2" fill="none" stroke-linecap="round"/>` : ""}<rect class="a-bar" style="--d:${i * 0.15}s" x="256" y="${y - 5}" width="${w}" height="10" rx="5" fill="${INK}" opacity="${ok ? 0.85 : 0.3}"/>`;
-      }).join("")}</g>
+    // a product card gets an AI-written title, then creators react to it
+    creator: `<svg viewBox="0 0 400 260" aria-hidden="true">
+      <g class="a-float"><rect x="34" y="52" width="128" height="156" rx="16" fill="${CREAM}"/>
+      <rect x="48" y="66" width="100" height="70" rx="10" fill="${INK}" opacity=".9"/>
+      <circle cx="98" cy="101" r="16" fill="${CREAM}" opacity=".9"/>
+      <rect x="48" y="148" width="86" height="9" rx="4.5" fill="${INK}"/>
+      <rect class="a-stream" x="48" y="166" width="100" height="6" rx="3" fill="${INK}" opacity=".45"/>
+      <rect class="a-stream" style="animation-delay:.3s" x="48" y="178" width="74" height="6" rx="3" fill="${INK}" opacity=".45"/></g>
+      <path class="a-flow" d="M166 130 H214" stroke="${INK}" stroke-width="3" stroke-dasharray="6 7"/>
+      <path class="a-spin" d="M190 104 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="${INK}"/>
+      ${[[262, 70, 0], [318, 120, 1], [258, 178, 2]].map(([x, y, i]) => `<g class="a-float a-d${i}">
+        <circle cx="${x}" cy="${y}" r="26" fill="${INK}"/>
+        <circle cx="${x}" cy="${y - 6}" r="9" fill="${CREAM}"/>
+        <path d="M${x - 15} ${y + 16} q15 -16 30 0" fill="${CREAM}"/>
+        <g transform="translate(${x + 18} ${y - 30})"><circle r="13" fill="${CREAM}"/>
+        <path d="M0 5 l-6 -6 a3.6 3.6 0 0 1 6 -4 a3.6 3.6 0 0 1 6 4z" fill="${INK}"/></g></g>`).join("")}
     </svg>`,
   };
   const byName = Object.fromEntries(D.work.map((w) => [w.company, w]));
@@ -209,6 +214,10 @@
   /* ---------- open the tour ---------- */
   $("#openTour").addEventListener("click", (e) => window.HallwayTour.open(e.currentTarget));
   $("#heroGuide").addEventListener("click", (e) => window.HallwayTour.open(e.currentTarget));
+  // "Five more projects…" stays right as work items are added or removed
+  const more = D.work.length - (D.featured || []).length;
+  const words = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
+  if (more > 0) $("#moreWorkText").textContent = `${words[more] || more} more project${more === 1 ? "" : "s"}, plus education and side projects, in the tour`;
   $("#navTour").addEventListener("click", (e) => window.HallwayTour.open(e.currentTarget));
   $("#moreWork").addEventListener("click", (e) => window.HallwayTour.open(e.currentTarget, { stop: "work" }));
   $$(".feat").forEach((b) => b.addEventListener("click", () => window.HallwayTour.open(b, { stop: "work", focus: b.dataset.ref })));
