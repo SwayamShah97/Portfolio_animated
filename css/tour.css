@@ -4,7 +4,7 @@
 .guy {
   --g-skin: #f4c7a1; --g-skin-dark: #e0a57d; --g-hair: #231a14; --g-ink: #17140f;
   --g-hoodie: #ff5b37; --g-hoodie-dark: #d9431f; --g-pants: #26315a; --g-pants-dark: #1a2242; --g-sole: #17140f;
-  --cycle: 0.68s;
+  --cycle: 0.44s;
   display: block; width: 100%; height: 100%; overflow: visible;
 }
 .guy g, .guy ellipse, .guy circle, .guy rect, .guy path { transform-box: view-box; }

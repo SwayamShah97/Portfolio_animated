@@ -155,7 +155,7 @@
     L.doorX = STOPS.map((s, k) => L.X[k] + L.guyW * 0.82 + u * (mobile ? 3 : 8) + L.doorW / 2);
     L.camMax = L.X[STOPS.length - 1] - W * L.anchor;
     L.worldW = L.camMax + W;
-    L.speed = L.guyH * 1.15;
+    L.speed = L.guyH * 1.85; // walking speed (running is RUN× this)
     L.far = 0.55;
     L.fore = 1.4;
 
@@ -259,6 +259,7 @@
   /* =======================================================================
      Motion state + main loop
      ======================================================================= */
+  const RUN = 1.62; // run speed relative to walk; keeps the sprint as fast as before
   const S = { x: 0, v: 0, target: 0, walking: false, running: false, cam: 0, dir: 1, stepT: 0 };
   const visited = new Set();
   let walkResolve = null;
@@ -296,8 +297,8 @@
         S.v = 0;
         el.guy.classList.toggle("face-left", dir < 0);
       }
-      const max = L.speed * (S.running ? 2.6 : 1);
-      const accel = L.speed * (S.running ? 6 : 3.2);
+      const max = L.speed * (S.running ? RUN : 1);
+      const accel = L.speed * (S.running ? 3.8 : 3.2);
       const brake = Math.sqrt(2 * accel * Math.abs(remaining));
       S.v = Math.min(max, S.v + accel * dt, Math.max(brake, 40));
       const step = S.v * dt;
@@ -314,7 +315,7 @@
         S.x += dir * step;
         // footstep dust + sound every half cycle
         S.stepT += dt;
-        if (S.stepT > (S.running ? 0.17 : 0.275)) {
+        if (S.stepT > (S.running ? 0.17 : 0.21)) {
           S.stepT = 0;
           puff();
           footstep();
@@ -323,7 +324,7 @@
     }
 
     // look ahead in the direction of travel so a fast runner never hugs the edge
-    const lead = S.walking ? S.dir * L.W * 0.22 * clamp(S.v / (L.speed * 2.6), 0, 1) : 0;
+    const lead = S.walking ? S.dir * L.W * 0.22 * clamp(S.v / (L.speed * RUN), 0, 1) : 0;
     const camT = clamp(S.x - L.W * L.anchor + lead, 0, L.camMax);
     S.cam += (camT - S.cam) * (1 - Math.exp(-dt * (reduceMotion ? 30 : S.running ? 6 : 3.6)));
 
