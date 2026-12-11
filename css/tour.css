@@ -500,7 +500,13 @@
    ========================================================================= */
 @media (max-width: 760px) {
   .tour { --u: min(0.62vh, 1.7vw); --floor: 19vh; }
-  .t-panel { left: 0.75rem; right: 0.75rem; width: auto; top: 4.6rem; bottom: auto; max-height: calc(100% - 19vh - var(--u) * 50 - 6.5rem); min-height: 34vh; border-radius: 22px; box-shadow: 5px 5px 0 var(--ink); }
+  /* Full-screen sheet on phones: the top bar's buttons sit inside the coloured
+     header, and the bottom nav floats over the scrollable body. */
+  .t-panel { inset: 0; width: auto; max-height: none; border: 0; border-radius: 0; box-shadow: none; }
+  .t-panel .t-panel-head { padding-top: 4.4rem; }
+  .t-panel .t-panel-body { padding-bottom: 6.5rem; }
+  .tour.has-panel .t-title { opacity: 0; pointer-events: none; }
+  .tour.has-panel .t-bottom { background: linear-gradient(to top, var(--paper) 55%, transparent); }
   .t-bottom { justify-content: flex-end; }
   .t-panel-title { font-size: 1.9rem; }
   .t-panel-sub { font-size: 0.9rem; }
